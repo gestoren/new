@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYFALL Airlines — Главная</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">SKYFALL</a>
+            <nav>
+                <a href="index.html" class="active">🏠 Главная</a>
+                <a href="directions.html">✈ Направления</a>
+                <a href="contacts.html">📞 Поддержка 24/7</a>
+                <a href="about.html">ℹ️ О нас</a>
+                <a href="reviews.html">⭐ Отзывы</a>
+            </nav>
+            <a href="#" class="btn-book" onclick="alert('Личный кабинет (демо)')">Войти</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Откройте <span>полеты</span> по-новому</h1>
+            <p>Премиальные перелеты в 35 стран мира. Рейсы выполняются из 8 городов России.</p>
+            
+            <div class="search-box">
+                <input type="text" placeholder="Откуда (Москва)">
+                <input type="text" placeholder="Куда (Стамбул)">
+                <input type="date">
+                <select>
+                    <option>1 пассажир</option>
+                    <option>2 пассажира</option>
+                    <option>3 пассажира</option>
+                </select>
+                <button class="search-btn" onclick="alert('Поиск запущен!')">Найти</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2>🛫 Онлайн-табло</h2>
+            <div class="flight-board">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Рейс</th>
+                            <th>Направление</th>
+                            <th>Отправление</th>
+                            <th>Статус</th>
+                            <th>Терминал</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>SF-2107</strong></td>
+                            <td>Москва → Стамбул</td>
+                            <td>14:30</td>
+                            <td><span class="status on-time">По расписанию</span></td>
+                            <td>A12</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SF-1844</strong></td>
+                            <td>Санкт-Петербург → Дубай</td>
+                            <td>15:10</td>
+                            <td><span class="status boarding">Посадка</span></td>
+                            <td>B3</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SF-3321</strong></td>
+                            <td>Екатеринбург → Пекин</td>
+                            <td>16:45</td>
+                            <td><span class="status on-time">По расписанию</span></td>
+                            <td>C7</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 SKYFALL Airlines. Офис: Санкт-Петербург, Невский проспект, 114-116.</p>
+    </footer>
+</body>
+</html>

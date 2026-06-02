@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYFALL Airlines — Отзывы</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .reviews-hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1436491865332-7a61a109bb05?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 0 80px;
+            text-align: center;
+            color: white;
+        }
+        .reviews-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        .reviews-hero h1 span {
+            color: #ffcc00;
+        }
+        .reviews-hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .reviews-section {
+            padding: 80px 0;
+            background: #f5f7fa;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .review-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e0e6ed;
+            transition: 0.3s;
+        }
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,102,204,0.1);
+            border-color: #0066cc;
+        }
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .avatar {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #0066cc, #00a3ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        .reviewer-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            color: #0b2b4c;
+        }
+        .reviewer-info .flight {
+            font-size: 0.8rem;
+            color: #6c86a3;
+        }
+        .rating {
+            color: #ffcc00;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+        .review-text {
+            color: #2c3e4e;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        .review-date {
+            font-size: 0.75rem;
+            color: #aaa;
+            text-align: right;
+        }
+        .add-review {
+            margin-top: 60px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid #e0e6ed;
+        }
+        .add-review h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #0b2b4c;
+        }
+        .review-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .review-form input, .review-form select, .review-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccd7e6;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .review-form button {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .review-form button:hover {
+            background: #004c99;
+        }
+        .avg-rating {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 20px;
+            background: white;
+            border-radius: 20px;
+            border: 1px solid #e0e6ed;
+        }
+        .avg-rating .big-rating {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #0066cc;
+        }
+        .avg-rating .stars {
+            color: #ffcc00;
+            font-size: 1.5rem;
+            margin: 10px 0;
+        }
+        .stats-count {
+            color: #6c86a3;
+        }
+        @media (max-width: 768px) {
+            .reviews-grid { grid-template-columns: 1fr; }
+            .reviews-hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">SKYFALL</a>
+            <nav>
+                <a href="index.html">🏠 Главная</a>
+                <a href="directions.html">✈ Направления</a>
+                <a href="contacts.html">📞 Поддержка 24/7</a>
+                <a href="about.html">ℹ️ О нас</a>
+                <a href="reviews.html" class="active">⭐ Отзывы</a>
+            </nav>
+            <a href="#" class="btn-book" onclick="alert('Личный кабинет (демо)')">Войти</a>
+        </div>
+    </header>
+
+    <section class="reviews-hero">
+        <div class="container">
+            <h1>Отзывы <span>пассажиров</span></h1>
+            <p>Реальные отзывы людей, которые выбрали SKYFALL</p>
+        </div>
+    </section>
+
+    <section class="reviews-section">
+        <div class="container">
+            <!-- Средний рейтинг -->
+            <div class="avg-rating">
+                <div class="big-rating">4.9 / 5</div>
+                <div class="stars">★★★★★</div>
+                <div class="stats-count">На основе 1 247 отзывов</div>
+            </div>
+
+            <!-- Сетка отзывов -->
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar">А</div>
+                        <div class="reviewer-info">
+                            <h4>Анна Смирнова</h4>
+                            <div class="flight">Москва → Стамбул</div>
+                        </div>
+                    </div>
+                    <div class="rating">★★★★★</div>
+                    <div class="review-text">
+                        "Отличный сервис! Самолёт новый, питание вкусное, экипаж очень вежливый. Обязательно полечу с SKYFALL снова. Особенно порадовала цена — при таком качестве очень бюджетно."
+                    </div>
+                    <div class="review-date">Май 2026</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar">Д</div>
+                        <div class="reviewer-info">
+                            <h4>Дмитрий Волков</h4>
+                            <div class="flight">Санкт-Петербург → Дубай</div>
+                        </div>
+                    </div>
+                    <div class="rating">★★★★★</div>
+                    <div class="review-text">
+                        "Цены приятно удивили. Всё чётко, без задержек. Рекомендую! Особенно удобное кресло в экономе — ноги не затекают даже при 5-часовом перелёте. Питание включено."
+                    </div>
+                    <div class="review-date">Апрель 2026</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar">Е</div>
+                        <div class="reviewer-info">
+                            <h4>Екатерина Лебедева</h4>
+                            <div class="flight">Екатеринбург → Пекин</div>
+                        </div>
+                    </div>
+                    <div class="rating">★★★★☆</div>
+                    <div class="review-text">
+                        "Перелёт комфортный, единственное — хотелось бы больше выбора фильмов на борту. Но в целом отлично, спасибо! Сотрудники на регистрации приветливые. Полечу ещё."
+                    </div>
+                    <div class="review-date">Март 2026</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar">М</div>
+                        <div class="reviewer-info">
+                            <h4>Максим Орлов</h4>
+                            <div class="flight">Москва → Париж</div>
+                        </div>
+                    </div>
+                    <div class="rating">★★★★★</div>
+                    <div class="review-text">
+                        "Прямые рейсы — спасение. Никаких пересадок. SKYFALL теперь мой выбор для поездок в Европу. Цены ниже, чем у конкурентов, а качество — выше."
+                    </div>
+                    <div class="review-date">Февраль 2026</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar">О</div>
+                        <div class="reviewer-info">
+                            <h4>Ольга Морозова</h4>
+                            <div class="flight">Москва → Анталия</div>
+                        </div>
+                    </div>
+                    <div class="rating">★★★★★</div>
+                    <div class="review-text">
+                        "Летели с детьми — всё прошло замечательно. Детям дали подарки, стюардессы помогали. Багаж прилетел без проблем. Спасибо большое!"
+                    </div>
+                    <div class="review-date">Май 2026</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="avatar">И</div>
+                        <div class="reviewer-info">
+                            <h4>Иван Соколов</h4>
+                            <div class="flight">Санкт-Петербург → Стамбул</div>
+                        </div>
+                    </div>
+                    <div class="rating">★★★★☆</div>
+                    <div class="review-text">
+                        "Небольшая задержка рейса на 20 минут, но сотрудники быстро всё объяснили и выдали напитки. Самолёт комфортный. В целом доволен."
+                    </div>
+                    <div class="review-date">Апрель 2026</div>
+                </div>
+            </div>
+
+            <!-- Форма добавления отзыва -->
+            <div class="add-review">
+                <h3>✍️ Оставить свой отзыв</h3>
+                <div class="review-form">
+                    <input type="text" placeholder="Ваше имя">
+                    <select>
+                        <option>Москва → Стамбул</option>
+                        <option>Санкт-Петербург → Дубай</option>
+                        <option>Екатеринбург → Пекин</option>
+                        <option>Москва → Париж</option>
+                    </select>
+                    <select>
+                        <option>★★★★★</option>
+                        <option>★★★★☆</option>
+                        <option>★★★☆☆</option>
+                        <option>★★☆☆☆</option>
+                        <option>★☆☆☆☆</option>
+                    </select>
+                    <textarea rows="4" placeholder="Ваш отзыв..."></textarea>
+                    <button onclick="alert('Спасибо за отзыв! (демо)')">Отправить отзыв</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 SKYFALL Airlines. Офис: Санкт-Петербург, Невский проспект, 114-116.</p>
+    </footer>
+</body>
+</html>

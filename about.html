@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYFALL Airlines — О нас</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') 
+                        center/cover no-repeat;
+            padding: 150px 0 80px;
+            text-align: center;
+            color: white;
+        }
+        .about-hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; }
+        .about-hero h1 span { color: #ffcc00; }
+        .about-hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; line-height: 1.6; }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .about-info {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e0e6ed;
+        }
+        .about-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #0b2b4c;
+        }
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e9edf2;
+        }
+        .info-icon { font-size: 1.8rem; min-width: 40px; }
+        .info-text h4 { font-size: 1.1rem; margin-bottom: 5px; color: #0b2b4c; }
+        .info-text p { color: #4a627a; line-height: 1.5; }
+        .info-text a { color: #0066cc; text-decoration: none; }
+        .map-container {
+            background: #f5f7fa;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #e0e6ed;
+            height: 400px;
+        }
+        .map-container iframe { width: 100%; height: 100%; border: none; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 60px;
+        }
+        .stat-item {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid #e0e6ed;
+            transition: 0.3s;
+        }
+        .stat-item:hover { border-color: #0066cc; transform: translateY(-5px); }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0066cc;
+        }
+        .stat-label { color: #4a627a; margin-top: 10px; }
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .about-hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">SKYFALL</a>
+            <nav>
+                <a href="index.html">🏠 Главная</a>
+                <a href="directions.html">✈ Направления</a>
+                <a href="contacts.html">📞 Поддержка 24/7</a>
+                <a href="about.html" class="active">ℹ️ О нас</a>
+                <a href="reviews.html">⭐ Отзывы</a>
+            </nav>
+            <a href="#" class="btn-book" onclick="event.preventDefault(); alert('Личный кабинет (демо)')">Войти</a>
+        </div>
+    </header>
+
+    <section class="about-hero">
+        <div class="container">
+            <h1>О компании <span>SKYFALL</span></h1>
+            <p>Мы — новая амбициозная авиакомпания. Наша миссия — сделать комфортные полеты доступными каждому, сочетая низкие цены с безупречным сервисом.</p>
+        </div>
+    </section>
+
+    <section class="about-content">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-info">
+                    <h3>📍 Наш офис</h3>
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-text">
+                            <h4>Адрес</h4>
+                            <p>Россия, г. Санкт-Петербург<br>Невский проспект, 114-116<br>БЦ «Невский Плаза», 8 этаж</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div class="info-text">
+                            <h4>Телефон</h4>
+                            <p><a href="tel:+78129001234">+7 (812) 900-12-34</a><br>Круглосуточная поддержка</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">✉️</div>
+                        <div class="info-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:info@skyfall.ru">info@skyfall.ru</a><br>Отвечаем в течение 2 часов</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">🕐</div>
+                        <div class="info-text">
+                            <h4>Часы работы</h4>
+                            <p>Пн–Пт: 09:00 – 20:00<br>Сб–Вс: 10:00 – 18:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="map-container">
+                        <iframe src="https://yandex.ru/map-widget/v1/?ll=30.360184%2C59.932112&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCgg1Nzg3ODQyNhJq0KDQvtGB0YHQuNGPLCDQk9C-0YDQvtC0INCh0LDQvdC60YIt0J_QtdGC0LXRgNCx0YPRgNCzLCDQndC10LLRgdC60LjQuSDQv9GA0L7RgdC_0LXQutGCLCAxMTQtMTE2LCDQkdCmINCd0LXQstGB0LrQuNC5INCf0LvQsNC30LAiCg1pMkRCRVl2akRieUI%3D&z=17.61&pt=30.360184,59.932112,pm2rdm" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item"><div class="stat-number">35</div><div class="stat-label">Стран полётов</div></div>
+                <div class="stat-item"><div class="stat-number">20</div><div class="stat-label">Самолётов в парке</div></div>
+                <div class="stat-item"><div class="stat-number">2M+</div><div class="stat-label">Пассажиров в год</div></div>
+                <div class="stat-item"><div class="stat-number">24/7</div><div class="stat-label">Поддержка клиентов</div></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 SKYFALL Airlines. Офис: Санкт-Петербург, Невский проспект, 114-116.</p>
+    </footer>
+</body>
+</html>

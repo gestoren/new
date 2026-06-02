@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYFALL Airlines — Направления</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Дополнительные стили для компактного списка направлений */
+        .directions-list-section {
+            margin-top: 2rem;
+            margin-bottom: 3rem;
+        }
+        .region-block {
+            margin-bottom: 1.8rem;
+            background: #f9fafc;
+            border-radius: 20px;
+            padding: 1.2rem 1.5rem;
+            transition: all 0.2s;
+        }
+        .region-title-simple {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.8rem;
+            border-left: 4px solid #e67e22;
+            padding-left: 0.8rem;
+        }
+        .simple-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+        }
+        .simple-list li {
+            font-size: 0.9rem;
+            padding: 0.3rem 0;
+            width: calc(33% - 1rem);
+            min-width: 170px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #2c3e4e;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .simple-list li:hover {
+            color: #e67e22;
+            transform: translateX(3px);
+            border-bottom-color: #e67e22;
+        }
+        .simple-list li::before {
+            content: "✈️";
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        .price-tag {
+            background: #eef2fa;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 20px;
+            margin-left: 8px;
+            color: #1e466e;
+            white-space: nowrap;
+        }
+        @media (max-width: 768px) {
+            .simple-list li {
+                width: 100%;
+                min-width: auto;
+            }
+            .region-block {
+                padding: 1rem;
+            }
+        }
+        .info-note {
+            background: #eef2ff;
+            padding: 0.6rem 1rem;
+            border-radius: 14px;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #1e466e;
+            text-align: center;
+        }
+        /* чуть уменьшаем отступы в карточках горячих направлений, чтобы было компактнее */
+        .cards {
+            gap: 1.5rem;
+        }
+        .card {
+            flex: 1 1 220px;
+        }
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">SKYFALL</a>
+            <nav>
+                <a href="index.html">🏠 Главная</a>
+                <a href="directions.html" class="active">✈ Направления</a>
+                <a href="contacts.html">📞 Поддержка 24/7</a>
+                <a href="about.html">ℹ️ О нас</a>
+                <a href="reviews.html">⭐ Отзывы</a>
+            </nav>
+            <a href="#" class="btn-book" onclick="alert('Личный кабинет (демо)')">Войти</a>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top: 110px;">
+        <div class="container">
+            <h2>🔥 Горячие направления</h2>
+            <div class="cards">
+                <div class="card" onclick="alert('Выбрано: Париж')">
+                    <img src="paris.webp" alt="Париж">
+                    <div class="card-text">
+                        <h3>Париж, Франция</h3>
+                        <p>Прямые Рейсы из Москвы</p>
+                        <p class="price">от 24 990 ₽</p>
+                    </div>
+                </div>
+                <div class="card" onclick="alert('Выбрано: Токио')">
+                    <img src="tokyo.jpg" alt="Токио">
+                    <div class="card-text">
+                        <h3>Токио, Япония</h3>
+                        <p>Рейсы из Москвы с пересадкой</p>
+                        <p class="price">от 42 500 ₽</p>
+                    </div>
+                </div>
+                <div class="card" onclick="alert('Выбрано: Нью-Йорк')">
+                    <img src="new-york.jpg" alt="Нью-Йорк">
+                    <div class="card-text">
+                        <h3>Нью-Йорк, США</h3>
+                        <p>С пересадкой в Мадриде</p>
+                        <p class="price">от 67 100 ₽</p>
+                    </div>
+                </div>
+                <div class="card" onclick="alert('Выбрано: Дубай')">
+                    <img src="dubai.webp" alt="Дубай">
+                    <div class="card-text">
+                        <h3>Дубай, ОАЭ</h3>
+                        <p>Прямые рейсы из Москвы и СПБ</p>
+                        <p class="price">от 31 200 ₽</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОМПАКТНЫЙ ОБЫЧНЫЙ СПИСОК ДРУГИХ НАПРАВЛЕНИЙ (БЕЗ КАРТИНОК, НЕ МНОГО) -->
+    <section class="section directions-list-section">
+        <div class="container">
+            <h2>🌍 Другие направления</h2>
+            <p style="margin-bottom: 1rem; font-size: 0.9rem; color: #4a627a;">Популярные маршруты нашей авиакомпании</p>
+
+            <!-- Европа (5 направлений) -->
+            <div class="region-block">
+                <div class="region-title-simple">🇪🇺 Европа</div>
+                <ul class="simple-list">
+                    <li onclick="alert('Лондон, Великобритания — от 34 500 ₽')">Лондон, Великобритания <span class="price-tag">от 34 500 ₽</span></li>
+                    <li onclick="alert('Рим, Италия — от 27 300 ₽')">Рим, Италия <span class="price-tag">от 27 300 ₽</span></li>
+                    <li onclick="alert('Барселона, Испания — от 29 800 ₽')">Барселона, Испания <span class="price-tag">от 29 800 ₽</span></li>
+                    <li onclick="alert('Прага, Чехия — от 22 990 ₽')">Прага, Чехия <span class="price-tag">от 22 990 ₽</span></li>
+                    <li onclick="alert('Берлин, Германия — от 25 400 ₽')">Берлин, Германия <span class="price-tag">от 25 400 ₽</span></li>
+                </ul>
+            </div>
+
+            <!-- Азия (5 направлений) -->
+            <div class="region-block">
+                <div class="region-title-simple">🏮 Азия</div>
+                <ul class="simple-list">
+                    <li onclick="alert('Бангкок, Таиланд — от 44 900 ₽')">Бангкок, Таиланд <span class="price-tag">от 44 900 ₽</span></li>
+                    <li onclick="alert('Сеул, Южная Корея — от 55 700 ₽')">Сеул, Южная Корея <span class="price-tag">от 55 700 ₽</span></li>
+                    <li onclick="alert('Дели, Индия — от 39 200 ₽')">Дели, Индия <span class="price-tag">от 39 200 ₽</span></li>
+                    <li onclick="alert('Шанхай, Китай — от 46 300 ₽')">Шанхай, Китай <span class="price-tag">от 46 300 ₽</span></li>
+                    <li onclick="alert('Бали (Денпасар), Индонезия — от 68 400 ₽')">Бали, Индонезия <span class="price-tag">от 68 400 ₽</span></li>
+                </ul>
+            </div>
+
+            <!-- Ближний Восток (4 направления) -->
+            <div class="region-block">
+                <div class="region-title-simple">🐪 Ближний Восток</div>
+                <ul class="simple-list">
+                    <li onclick="alert('Стамбул, Турция — от 18 700 ₽')">Стамбул, Турция <span class="price-tag">от 18 700 ₽</span></li>
+                    <li onclick="alert('Доха, Катар — от 35 400 ₽')">Доха, Катар <span class="price-tag">от 35 400 ₽</span></li>
+                    <li onclick="alert('Тель-Авив, Израиль — от 27 100 ₽')">Тель-Авив, Израиль <span class="price-tag">от 27 100 ₽</span></li>
+                    <li onclick="alert('Дубай (доп. рейсы) — от 32 000 ₽')">Дубай (утренние рейсы) <span class="price-tag">от 32 000 ₽</span></li>
+                </ul>
+            </div>
+
+            <!-- СНГ и ближнее зарубежье (5 направлений) -->
+            <div class="region-block">
+                <div class="region-title-simple">🏔️ СНГ и рядом</div>
+                <ul class="simple-list">
+                    <li onclick="alert('Ташкент, Узбекистан — от 14 200 ₽')">Ташкент, Узбекистан <span class="price-tag">от 14 200 ₽</span></li>
+                    <li onclick="alert('Алматы, Казахстан — от 12 800 ₽')">Алматы, Казахстан <span class="price-tag">от 12 800 ₽</span></li>
+                    <li onclick="alert('Баку, Азербайджан — от 16 400 ₽')">Баку, Азербайджан <span class="price-tag">от 16 400 ₽</span></li>
+                    <li onclick="alert('Ереван, Армения — от 15 100 ₽')">Ереван, Армения <span class="price-tag">от 15 100 ₽</span></li>
+                    <li onclick="alert('Тбилиси, Грузия — от 17 300 ₽')">Тбилиси, Грузия <span class="price-tag">от 17 300 ₽</span></li>
+                </ul>
+            </div>
+
+            <!-- Америка (3-4 направления, но без перегруза) -->
+            <div class="region-block">
+                <div class="region-title-simple">🗽 Америка</div>
+                <ul class="simple-list">
+                    <li onclick="alert('Лос-Анджелес, США — от 71 400 ₽')">Лос-Анджелес, США <span class="price-tag">от 71 400 ₽</span></li>
+                    <li onclick="alert('Торонто, Канада — от 63 200 ₽')">Торонто, Канада <span class="price-tag">от 63 200 ₽</span></li>
+                    <li onclick="alert('Мехико, Мексика — от 59 900 ₽')">Мехико, Мексика <span class="price-tag">от 59 900 ₽</span></li>
+                </ul>
+            </div>
+
+            <div class="info-note">
+                ✈️ Нажмите на любое направление — выберите рейс. 
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 SKYFALL Airlines. Офис: Санкт-Петербург, Невский проспект, 114-116.</p>
+    </footer>
+
+    <script>
+        // Обработка отсутствующих изображений в карточках горячих направлений
+        document.querySelectorAll('.card img').forEach(img => {
+            img.onerror = function() {
+                this.style.display = 'none';
+                this.parentElement.style.backgroundColor = '#f0f2f5';
+                this.parentElement.style.minHeight = '160px';
+                this.parentElement.style.display = 'flex';
+                this.parentElement.style.alignItems = 'center';
+                this.parentElement.style.justifyContent = 'center';
+                let cityName = this.parentElement.querySelector('.card-text h3')?.innerText || 'Город';
+                let placeholder = document.createElement('span');
+                placeholder.innerText = '✈️ ' + cityName;
+                placeholder.style.padding = '20px';
+                placeholder.style.fontWeight = 'bold';
+                this.parentElement.prepend(placeholder);
+            };
+        });
+    </script>
+</body>
+</html>
